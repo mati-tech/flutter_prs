@@ -156,7 +156,7 @@ class fourthWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(   // 👈 using Margin + Container
+    return Container(
       margin: const EdgeInsets.all(40.0),
       padding: const EdgeInsets.all(20.0),
       decoration: BoxDecoration(
@@ -194,11 +194,11 @@ class fifthWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(   // 👈 mixing widgets
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text("Fifth Widget", style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+          Text("Fifth Widget: The Buttons", style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
           SizedBox(height: 20),
           TextButton(
             onPressed: () {},
