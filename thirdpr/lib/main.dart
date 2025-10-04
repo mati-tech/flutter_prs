@@ -90,31 +90,44 @@ class firstWidget extends StatelessWidget {
 }
 class secondWidget extends StatelessWidget {
   const secondWidget({super.key});
-
   @override
   Widget build(BuildContext context) {
-    return Row(   // 👈 using Row
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Container(
-          width: 160,
-          height: 120,
-          color: Colors.blue,
-          child: Center(child: Text("A Hello from Box 1", style: TextStyle(color: Colors.white))),
-        ),
-        Container(
-          width: 160,
-          height: 120,
-          color: Colors.green,
-          child: Center(child: Text("A Greeting from Box 2", style: TextStyle(color: Colors.white))),
-        ),
-        Container(
-          width: 160,
-          height: 120,
-          color: Colors.orange,
-          child: Center(child: Text("A Good bye! from Box 3", style: TextStyle(color: Colors.white))),
-        ),
-      ],
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          SizedBox(width: 20), // spacing at start
+          Text("I am a Row\n, Second Widget", style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+          SizedBox(width: 20),
+          Container(
+            width: 160,
+            height: 120,
+            color: Colors.blue,
+            child: Center(child: Text("A Hello from Box 1",
+                style: TextStyle(
+                    color: Colors.white)
+            )
+            ),
+          ),
+          SizedBox(width: 20),
+          Container(
+            width: 160,
+            height: 120,
+            color: Colors.green,
+            child: Center(child: Text("A Greeting from Box 2",
+                style: TextStyle(color: Colors.white))),
+          ),
+          SizedBox(width: 20),
+          Container(
+            width: 160,
+            height: 120,
+            color: Colors.orange,
+            child: Center(child: Text("A Good bye! from Box 3",
+                style: TextStyle(color: Colors.white))),
+          ),
+          SizedBox(width: 20),
+        ],
+      ),
     );
   }
 }
@@ -123,13 +136,18 @@ class thirdWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-
-      body: Center(
-
-        child: Text("3"),
+    return Padding(
+      padding: const EdgeInsets.all(30.0),
+      child: Container(
+        color: Colors.purple.shade200,
+        child: Center(
+          child: Text(
+            "This 3rd widget has padding of 30 all around!",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
+        ),
       ),
-
     );
   }
 }
@@ -138,13 +156,36 @@ class fourthWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-
-      body: Center(
-        child: Text("4"),
-
+    return Container(   // 👈 using Margin + Container
+      margin: const EdgeInsets.all(40.0),
+      padding: const EdgeInsets.all(20.0),
+      decoration: BoxDecoration(
+        color: Colors.teal,
+        borderRadius: BorderRadius.circular(15),
       ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text("Container with margin & padding", style:
+          TextStyle(fontSize: 18, color: Colors.white)),
+          SizedBox(height: 20),
+          Icon(Icons.star, size: 50, color: Colors.yellow),
+          SizedBox(height: 20),
+          Container(
+            width: 90,
+            height: 90,
+            decoration: BoxDecoration(
+              color: Colors.orange,
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Center(
 
+              child:
+                Text("I am inside a container!", textAlign: TextAlign.center )
+            )
+          )
+        ],
+      ),
     );
   }
 }
@@ -153,13 +194,24 @@ class fifthWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-
-      body: Center(
-
-        child: Text("5"),
+    return Center(   // 👈 mixing widgets
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text("Fifth Widget", style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+          SizedBox(height: 20),
+          TextButton(
+            onPressed: () {},
+            child: Text("I am a TextButton"),
+          ),
+          SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+            child: Text("I am an ElevatedButton"),
+          ),
+        ],
       ),
-
     );
   }
 }
