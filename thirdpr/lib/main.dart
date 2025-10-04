@@ -34,15 +34,130 @@ class _ContentManagerState extends State<ContentManager> {
     thirdWidget(),
     fourthWidget(),
     fifthWidget(),
-  ]
+  ];
+  void nextWidget() {
+    setState(() {
+      currentIndex = (currentIndex + 1) % MyWidgets.length;
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.amberAccent,
         title: Text("Content Manager"),
       ),
       body: Center(
-        child: ,
+        child: MyWidgets[currentIndex],
+
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: nextWidget,
+        tooltip: 'Next Widget',
+        backgroundColor: Colors.red,
+
+        child: Icon(Icons.navigate_next, color: Colors.white,),
+      ),
+    );
+  }
+
+
+
+
+}
+class firstWidget extends StatelessWidget {
+  const firstWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text("This is First Widget", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+        SizedBox(height: 20),
+        Text("I am a column widget", style: TextStyle(fontSize: 16, fontWeight: FontWeight.normal, color: Colors.grey)),
+        SizedBox(height: 20),
+        Text("We are placed on the top of each other", style: TextStyle(fontSize: 16, fontWeight: FontWeight.normal, color: Colors.grey)),
+        SizedBox(height: 20),
+
+        ElevatedButton(
+          onPressed: () {},
+          child: Text("Click Me, Anyways I can't do anything!"),
+        ),
+      ],
+    );
+  }
+}
+class secondWidget extends StatelessWidget {
+  const secondWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(   // 👈 using Row
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Container(
+          width: 160,
+          height: 120,
+          color: Colors.blue,
+          child: Center(child: Text("A Hello from Box 1", style: TextStyle(color: Colors.white))),
+        ),
+        Container(
+          width: 160,
+          height: 120,
+          color: Colors.green,
+          child: Center(child: Text("A Greeting from Box 2", style: TextStyle(color: Colors.white))),
+        ),
+        Container(
+          width: 160,
+          height: 120,
+          color: Colors.orange,
+          child: Center(child: Text("A Good bye! from Box 3", style: TextStyle(color: Colors.white))),
+        ),
+      ],
+    );
+  }
+}
+class thirdWidget extends StatelessWidget {
+  const thirdWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      body: Center(
+
+        child: Text("3"),
+      ),
+
+    );
+  }
+}
+class fourthWidget extends StatelessWidget {
+  const fourthWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      body: Center(
+        child: Text("4"),
+
+      ),
+
+    );
+  }
+}
+class fifthWidget extends StatelessWidget {
+  const fifthWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      body: Center(
+
+        child: Text("5"),
       ),
 
     );
