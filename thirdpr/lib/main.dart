@@ -166,7 +166,7 @@ class fourthWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text("Container with margin & padding", style:
+          Text("Fourth Widget: Container with margin & padding", style:
           TextStyle(fontSize: 18, color: Colors.white)),
           SizedBox(height: 20),
           Icon(Icons.star, size: 50, color: Colors.yellow),
